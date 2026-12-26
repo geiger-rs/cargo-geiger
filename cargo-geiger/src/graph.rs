@@ -9,13 +9,14 @@ use crate::mapping::{
 };
 
 use cargo::util::CargoResult;
-use cargo_platform::Cfg;
+use cargo_platform::{Cfg, Platform};
 use krates::cm::{Dependency, DependencyKind, Package, PackageId};
 use krates::{Kid, Node};
 use petgraph::graph::NodeIndex;
 use std::collections::hash_map::Entry;
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::str::FromStr;
 
 /// Representation of the package dependency graph
 pub struct Graph {
@@ -191,7 +192,9 @@ fn filter_dependencies<'a>(
                     graph_configuration.target.map(
                         |t| match graph_configuration.cfgs {
                             None => false,
-                            Some(cfgs) => p.matches(t, cfgs),
+                            Some(cfgs) => Platform::from_str(p)
+                                .map(|platform| platform.matches(t, cfgs))
+                                .unwrap_or(false),
                         },
                     )
                 })

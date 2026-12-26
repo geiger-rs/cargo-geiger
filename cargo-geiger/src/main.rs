@@ -19,9 +19,9 @@ use cargo_geiger::mapping::{CargoMetadataParameters, QueryResolve};
 use cargo_geiger::readme::create_or_replace_section_in_readme;
 use cargo_geiger::scan::{scan, FoundWarningsError, ScanResult};
 
-use cargo::core::shell::Shell;
 use cargo::util::important_paths;
 use cargo::{CliError, CliResult, GlobalContext};
+use cargo_util_terminal::Shell;
 
 const VERSION: Option<&'static str> = option_env!("CARGO_PKG_VERSION");
 
@@ -80,7 +80,7 @@ fn cli_result_main(args: &Args) -> CliResult {
         |package_query| {
             krates
                 .query_resolve(package_query)
-                .map_or(cargo_metadata_root_package_id, |package_id| package_id)
+                .unwrap_or(cargo_metadata_root_package_id)
         },
     );
 

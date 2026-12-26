@@ -10,11 +10,11 @@ use crate::args::Args;
 
 // TODO: Consider making this a lib.rs (again) and expose a full API, excluding
 // only the terminal output..? That API would be dependent on cargo.
-use cargo::core::Workspace;
 use cargo::util::{important_paths, CargoResult};
+use cargo::workspace::Workspace;
 use cargo::GlobalContext;
 use cargo_platform::Cfg;
-use krates::cm::{CargoOpt, MetadataCommand};
+use krates::cm::{Features, MetadataCommand};
 use krates::Builder as KratesBuilder;
 use krates::Krates;
 use std::path::PathBuf;
@@ -33,14 +33,12 @@ pub fn get_cargo_metadata(
     metadata_command.manifest_path(root_manifest_path);
 
     if let Some(metadata_command_features) = match &args.features_args {
-        features_args if features_args.all_features => {
-            Some(CargoOpt::AllFeatures)
-        }
+        features_args if features_args.all_features => Some(Features::All),
         features_args if features_args.no_default_features => {
-            Some(CargoOpt::NoDefaultFeatures)
+            Some(Features::NoDefault)
         }
         features_args if !features_args.features.is_empty() => {
-            Some(CargoOpt::SomeFeatures(args.features_args.features.clone()))
+            Some(Features::Selected(args.features_args.features.clone()))
         }
         _ => None,
     } {

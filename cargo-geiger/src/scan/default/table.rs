@@ -15,7 +15,7 @@ use super::super::{
 };
 use super::scan;
 
-use cargo::core::Workspace;
+use cargo::workspace::Workspace;
 use cargo::CliError;
 use colored::Colorize;
 use krates::cm::PackageId;

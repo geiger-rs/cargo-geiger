@@ -16,7 +16,7 @@ pub use rs_file::RsFileMetricsWrapper;
 use default::scan_unsafe;
 use forbid::scan_forbid_unsafe;
 
-use cargo::core::Workspace;
+use cargo::workspace::Workspace;
 use cargo::{CliError, GlobalContext};
 use cargo_geiger_serde::{
     CounterBlock, DependencyKind, PackageInfo, UnsafeInfo,
@@ -176,19 +176,17 @@ fn list_files_used_but_not_scanned(
 ) -> Vec<PathBuf> {
     let scanned_files = geiger_context
         .package_id_to_metrics
-        .iter()
-        .flat_map(|(_, package_metrics)| {
-            package_metrics.rs_path_to_metrics.keys()
-        })
+        .values()
+        .flat_map(|package_metrics| package_metrics.rs_path_to_metrics.keys())
         .collect::<HashSet<&PathBuf>>();
 
     rs_files_used
         .iter()
-        .cloned()
-        .filter(|p| {
+        .filter(|&p| {
             !scanned_files.contains(p)
                 && !geiger_context.ignored_paths.contains(p)
         })
+        .cloned()
         .collect()
 }
 
@@ -215,13 +213,13 @@ fn package_metrics(
             for edge in graph.graph.edges(index) {
                 let dep_index = edge.target();
 
-                let dependency_kind_option =
+                let dependency_kind =
                     edge.weight().to_cargo_geiger_dependency_kind();
 
                 add_dependency_to_package_info(
                     cargo_metadata_parameters,
                     dep_index,
-                    dependency_kind_option,
+                    dependency_kind,
                     graph,
                     &mut indices,
                     &mut package_info,
@@ -250,7 +248,7 @@ fn package_metrics(
 fn add_dependency_to_package_info(
     cargo_metadata_parameters: &CargoMetadataParameters,
     dependency_index: NodeId,
-    dependency_kind_option: Option<DependencyKind>,
+    dependency_kind: DependencyKind,
     graph: &Graph,
     indices: &mut Vec<NodeIndex>,
     package_info: &mut PackageInfo,
@@ -263,17 +261,11 @@ fn add_dependency_to_package_info(
     let dependency_package_id_option = graph.graph[dependency_index]
         .to_cargo_geiger_package_id(cargo_metadata_parameters.metadata);
 
-    match (dependency_package_id_option, dependency_kind_option) {
-        (Some(dependency_package_id), Some(dependency_kind)) => {
+    match dependency_package_id_option {
+        Some(dependency_package_id) => {
             package_info.add_dependency(dependency_package_id, dependency_kind);
         }
-        (Some(dependency_package_id), None) => {
-            eprintln!(
-                "Failed to add dependency for: {} {:?}",
-                dependency_package_id.name, dependency_package_id.version
-            )
-        }
-        _ => {
+        None => {
             eprintln!(
                 "Error converting: {} to Cargo Geiger Package Id",
                 graph.graph[dependency_index]
@@ -297,13 +289,12 @@ mod scan_tests {
     use url::Url;
 
     #[rstest(
-        input_dependency_kind_option,
+        input_dependency_kind,
         expected_package_info_dependency_length,
-        case(Some(DependencyKind::Normal), 1,),
-        case(None, 0)
+        case(DependencyKind::Normal, 1,)
     )]
     fn add_dependency_to_package_info_test(
-        input_dependency_kind_option: Option<DependencyKind>,
+        input_dependency_kind: DependencyKind,
         expected_package_info_dependency_length: usize,
     ) {
         let (krates, metadata) = construct_krates_and_metadata();
@@ -350,7 +341,7 @@ mod scan_tests {
         add_dependency_to_package_info(
             &cargo_metadata_parameters,
             NodeIndex::new(0),
-            input_dependency_kind_option,
+            input_dependency_kind,
             &graph,
             &mut indices,
             &mut package_info,

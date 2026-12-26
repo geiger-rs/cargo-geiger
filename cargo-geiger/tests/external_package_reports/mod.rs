@@ -19,7 +19,7 @@ fn crates_io_source() -> Source {
 pub fn ref_slice_package_id() -> PackageId {
     PackageId {
         name: "ref_slice".into(),
-        version: Version::new(1, 1, 1),
+        version: Version::new(1, 2, 1),
         source: crates_io_source(),
     }
 }
@@ -48,7 +48,7 @@ pub fn ref_slice_safety_report() -> SafetyReport {
 pub fn either_package_id() -> PackageId {
     PackageId {
         name: "either".into(),
-        version: Version::new(1, 5, 2),
+        version: Version::new(1, 19, 0),
         source: crates_io_source(),
     }
 }
@@ -63,15 +63,29 @@ pub fn either_safety_report() -> SafetyReport {
                     unsafe_: 0,
                 },
                 exprs: Count {
-                    safe: 98,
-                    unsafe_: 0,
+                    safe: 230,
+                    unsafe_: 2,
                 },
                 item_impls: Count {
-                    safe: 21,
+                    safe: 38,
+                    unsafe_: 0,
+                },
+                item_traits: Count {
+                    safe: 1,
                     unsafe_: 0,
                 },
                 methods: Count {
-                    safe: 50,
+                    safe: 127,
+                    unsafe_: 0,
+                },
+            },
+            unused: CounterBlock {
+                functions: Count {
+                    safe: 4,
+                    unsafe_: 0,
+                },
+                exprs: Count {
+                    safe: 27,
                     unsafe_: 0,
                 },
                 ..Default::default()
@@ -85,7 +99,7 @@ pub fn either_safety_report() -> SafetyReport {
 pub fn doc_comment_package_id() -> PackageId {
     PackageId {
         name: "doc-comment".into(),
-        version: Version::new(0, 3, 1),
+        version: Version::new(0, 3, 4),
         source: crates_io_source(),
     }
 }
@@ -185,7 +199,7 @@ pub fn itertools_safety_report() -> SafetyReport {
 pub fn cfg_if_package_id() -> PackageId {
     PackageId {
         name: "cfg-if".into(),
-        version: Version::new(0, 1, 9),
+        version: Version::new(1, 0, 5),
         source: crates_io_source(),
     }
 }
@@ -201,7 +215,7 @@ pub fn cfg_if_safety_report() -> SafetyReport {
 pub fn generational_arena_package_id() -> PackageId {
     PackageId {
         name: "generational-arena".into(),
-        version: Version::new(0, 2, 2),
+        version: Version::new(0, 2, 9),
         source: crates_io_source(),
     }
 }
@@ -215,15 +229,15 @@ pub fn generational_arena_safety_report() -> SafetyReport {
         unsafety: UnsafeInfo {
             used: CounterBlock {
                 exprs: Count {
-                    safe: 365,
+                    safe: 446,
                     unsafe_: 0,
                 },
                 item_impls: Count {
-                    safe: 21,
+                    safe: 26,
                     unsafe_: 0,
                 },
                 methods: Count {
-                    safe: 39,
+                    safe: 51,
                     unsafe_: 0,
                 },
                 ..Default::default()
@@ -234,7 +248,7 @@ pub fn generational_arena_safety_report() -> SafetyReport {
                     unsafe_: 0,
                 },
                 exprs: Count {
-                    safe: 242,
+                    safe: 239,
                     unsafe_: 0,
                 },
                 item_impls: Count {
@@ -309,7 +323,7 @@ pub fn idna_safety_report() -> SafetyReport {
 pub fn matches_package_id() -> PackageId {
     PackageId {
         name: "matches".into(),
-        version: Version::new(0, 1, 8),
+        version: Version::new(0, 1, 10),
         source: crates_io_source(),
     }
 }
@@ -322,51 +336,29 @@ pub fn matches_safety_report() -> SafetyReport {
     single_entry_safety_report(entry)
 }
 
-pub fn smallvec_package_id() -> PackageId {
+pub fn tinyvec_package_id() -> PackageId {
     PackageId {
-        name: "smallvec".into(),
-        version: Version::new(0, 6, 9),
+        name: "tinyvec".into(),
+        version: Version::new(1, 13, 3),
         source: crates_io_source(),
     }
 }
 
-pub fn smallvec_safety_report() -> SafetyReport {
+pub fn tinyvec_safety_report() -> SafetyReport {
     let entry = ReportEntry {
-        package: PackageInfo::new(smallvec_package_id()),
+        package: PackageInfo::new(tinyvec_package_id()),
         unsafety: UnsafeInfo {
             used: CounterBlock {
                 functions: Count {
-                    safe: 0,
-                    unsafe_: 2,
-                },
-                exprs: Count {
-                    safe: 287,
-                    unsafe_: 349,
-                },
-                item_impls: Count {
-                    safe: 48,
-                    unsafe_: 4,
-                },
-                item_traits: Count {
-                    safe: 3,
-                    unsafe_: 1,
-                },
-                methods: Count {
-                    safe: 92,
-                    unsafe_: 13,
-                },
-            },
-            unused: CounterBlock {
-                functions: Count {
-                    safe: 18,
-                    unsafe_: 0,
-                },
-                exprs: Count {
-                    safe: 126,
-                    unsafe_: 0,
-                },
-                item_impls: Count {
                     safe: 2,
+                    unsafe_: 0,
+                },
+                exprs: Count {
+                    safe: 2159,
+                    unsafe_: 0,
+                },
+                item_impls: Count {
+                    safe: 175,
                     unsafe_: 0,
                 },
                 item_traits: Count {
@@ -374,10 +366,30 @@ pub fn smallvec_safety_report() -> SafetyReport {
                     unsafe_: 0,
                 },
                 methods: Count {
-                    safe: 14,
+                    safe: 280,
                     unsafe_: 0,
                 },
             },
+            unused: CounterBlock {
+                functions: Count {
+                    safe: 30,
+                    unsafe_: 0,
+                },
+                exprs: Count {
+                    safe: 371,
+                    unsafe_: 0,
+                },
+                item_impls: Count {
+                    safe: 3,
+                    unsafe_: 0,
+                },
+                methods: Count {
+                    safe: 7,
+                    unsafe_: 0,
+                },
+                ..Default::default()
+            },
+            forbids_unsafe: true,
             ..Default::default()
         },
     };
@@ -387,38 +399,38 @@ pub fn smallvec_safety_report() -> SafetyReport {
 pub fn unicode_bidi_package_id() -> PackageId {
     PackageId {
         name: "unicode-bidi".into(),
-        version: Version::new(0, 3, 4),
+        version: Version::new(0, 3, 18),
         source: crates_io_source(),
     }
 }
 
 pub fn unicode_bidi_safety_report() -> SafetyReport {
     let entry = ReportEntry {
-        package: PackageInfo {
-            dependencies: to_set(vec![matches_package_id()]),
-            ..PackageInfo::new(unicode_bidi_package_id())
-        },
+        package: PackageInfo::new(unicode_bidi_package_id()),
         unsafety: UnsafeInfo {
             used: CounterBlock {
                 functions: Count {
-                    safe: 16,
+                    safe: 34,
                     unsafe_: 0,
                 },
                 exprs: Count {
-                    safe: 2106,
-                    unsafe_: 0,
+                    safe: 3407,
+                    unsafe_: 5,
                 },
                 item_impls: Count {
-                    safe: 8,
+                    safe: 31,
+                    unsafe_: 0,
+                },
+                item_traits: Count {
+                    safe: 3,
                     unsafe_: 0,
                 },
                 methods: Count {
-                    safe: 31,
+                    safe: 95,
                     unsafe_: 0,
                 },
                 ..Default::default()
             },
-            forbids_unsafe: true,
             ..Default::default()
         },
     };
@@ -430,7 +442,7 @@ pub fn unicode_bidi_safety_report() -> SafetyReport {
 pub(super) fn unicode_normalization_package_id() -> PackageId {
     PackageId {
         name: "unicode-normalization".into(),
-        version: Version::new(0, 1, 8),
+        version: Version::new(0, 1, 26),
         source: crates_io_source(),
     }
 }
@@ -438,21 +450,21 @@ pub(super) fn unicode_normalization_package_id() -> PackageId {
 pub(super) fn unicode_normalization_safety_report() -> SafetyReport {
     let entry = ReportEntry {
         package: PackageInfo {
-            dependencies: to_set(vec![smallvec_package_id()]),
+            dependencies: to_set(vec![tinyvec_package_id()]),
             ..PackageInfo::new(unicode_normalization_package_id())
         },
         unsafety: UnsafeInfo {
             used: CounterBlock {
                 functions: Count {
-                    safe: 37,
-                    unsafe_: 0,
+                    safe: 45,
+                    unsafe_: 1,
                 },
                 exprs: Count {
-                    safe: 12901,
-                    unsafe_: 20,
+                    safe: 15618,
+                    unsafe_: 24,
                 },
                 item_impls: Count {
-                    safe: 9,
+                    safe: 19,
                     unsafe_: 0,
                 },
                 item_traits: Count {
@@ -460,7 +472,7 @@ pub(super) fn unicode_normalization_safety_report() -> SafetyReport {
                     unsafe_: 0,
                 },
                 methods: Count {
-                    safe: 21,
+                    safe: 37,
                     unsafe_: 0,
                 },
             },
@@ -479,7 +491,7 @@ pub(super) fn unicode_normalization_safety_report() -> SafetyReport {
         },
     };
     let mut report = single_entry_safety_report(entry);
-    merge_test_reports(&mut report, smallvec_safety_report());
+    merge_test_reports(&mut report, tinyvec_safety_report());
     report
 }
 

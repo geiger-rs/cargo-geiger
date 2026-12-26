@@ -14,10 +14,10 @@ use super::{
 
 use table::scan_to_table;
 
-use cargo::core::compiler::UserIntent;
-use cargo::core::resolver::features::CliFeatures;
-use cargo::core::Workspace;
+use cargo::compiler::UserIntent;
 use cargo::ops::CompileOptions;
+use cargo::resolver::features::CliFeatures;
+use cargo::workspace::Workspace;
 use cargo::{CliError, GlobalContext};
 use cargo_geiger_serde::{ReportEntry, SafetyReport};
 use krates::cm::PackageId;

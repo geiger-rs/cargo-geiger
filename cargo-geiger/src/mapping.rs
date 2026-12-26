@@ -5,7 +5,7 @@ mod metadata;
 use metadata::package_id::ToCargoMetadataPackage;
 
 use ::krates::Krates;
-use cargo::core::dependency::DepKind;
+use cargo::workspace::dependency::DepKind;
 use krates::cm::Metadata;
 use std::collections::HashSet;
 use std::fmt::Display;
@@ -92,9 +92,8 @@ pub trait ToCargoCoreDepKind {
 }
 
 pub trait ToCargoGeigerDependencyKind {
-    fn to_cargo_geiger_dependency_kind(
-        &self,
-    ) -> Option<CargoGeigerSerdeDependencyKind>;
+    fn to_cargo_geiger_dependency_kind(&self)
+        -> CargoGeigerSerdeDependencyKind;
 }
 
 pub trait ToCargoGeigerPackageId {

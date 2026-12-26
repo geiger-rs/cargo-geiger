@@ -1,0 +1,16 @@
+allowed-duplicate-crates = [
+    "base64",
+    "bitflags",
+    "defmt",
+    "faster-hex",
+    "foldhash",
+    "hashbrown",
+    "lock_api",
+    "parking_lot",
+    "parking_lot_core",
+    "rand_core",
+    "redox_syscall",
+    "syn",
+    "walkdir",
+    "windows-link",
+]

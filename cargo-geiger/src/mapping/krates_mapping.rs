@@ -31,7 +31,7 @@ impl QueryResolve for Krates {
         match PkgSpec::from_str(query) {
             Ok(package_spec) => self
                 .krates_by_name(package_spec.name.as_str())
-                .filter(|m| package_spec.matches(&m.krate))
+                .filter(|m| package_spec.matches(m.krate))
                 .map(|m| m.krate.clone().id)
                 .collect::<Vec<CargoMetadataPackageId>>()
                 .pop(),
@@ -100,11 +100,11 @@ mod krates_tests {
         expected_package_name,
         expected_package_version,
         case(
-            "krates:0.18.1",
+            "krates:0.22.1",
             "krates",
             Version {
                 major: 0,
-                minor: 18,
+                minor: 22,
                 patch: 1,
                 pre: Prerelease::EMPTY,
                 build: BuildMetadata::EMPTY

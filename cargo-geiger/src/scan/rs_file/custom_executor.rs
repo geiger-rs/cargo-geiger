@@ -1,7 +1,7 @@
-use cargo::core::compiler::{CompileMode, Executor, Unit};
-use cargo::core::{PackageId, Target};
+use cargo::compiler::{CompileMode, Executor, Unit};
 use cargo::util::CargoResult;
-use cargo_util::ProcessBuilder;
+use cargo::workspace::{PackageId, Target};
+use cargo_util::{ExecStats, ProcessBuilder};
 use std::collections::HashSet;
 use std::error::Error;
 use std::ffi::OsString;
@@ -37,24 +37,17 @@ enum CustomExecutorError {
     OutDirValueMissing(String),
 }
 
-impl Executor for CustomExecutor {
-    /// In case of an `Err`, Cargo will not continue with the build process for
-    /// this package.
-    fn exec(
+impl CustomExecutor {
+    fn collect_rs_file_args(
         &self,
         cmd: &ProcessBuilder,
-        _id: PackageId,
-        _target: &Target,
-        _mode: CompileMode,
-        _on_stdout_line: &mut dyn FnMut(&str) -> CargoResult<()>,
-        _on_stderr_line: &mut dyn FnMut(&str) -> CargoResult<()>,
-    ) -> CargoResult<()> {
+    ) -> Result<(), CustomExecutorError> {
         let mut args = cmd.get_args();
         let out_dir_key = OsString::from("--out-dir");
 
-        args.position(|s| *s == out_dir_key).ok_or_else(|| {
-            CustomExecutorError::OutDirKeyMissing(cmd.to_string())
-        })?;
+        let Some(_) = args.position(|s| *s == out_dir_key) else {
+            return Err(CustomExecutorError::OutDirKeyMissing(cmd.to_string()));
+        };
 
         let out_dir = args
             .next()
@@ -88,8 +81,33 @@ impl Executor for CustomExecutor {
             }
             ctx.out_dir_args.insert(out_dir);
         }
-        cmd.exec()?;
         Ok(())
+    }
+}
+
+impl Executor for CustomExecutor {
+    /// In case of an `Err`, Cargo will not continue with the build process for
+    /// this package.
+    fn exec(
+        &self,
+        cmd: &ProcessBuilder,
+        _id: PackageId,
+        _target: &Target,
+        _mode: CompileMode,
+        on_stdout_line: &mut dyn FnMut(&str) -> CargoResult<()>,
+        on_stderr_line: &mut dyn FnMut(&str) -> CargoResult<()>,
+        capture_rusage: bool,
+    ) -> (ExecStats, CargoResult<()>) {
+        if let Err(e) = self.collect_rs_file_args(cmd) {
+            return (ExecStats::default(), Err(anyhow::Error::new(e)));
+        }
+        let (stats, result) = cmd.exec_with_streaming(
+            on_stdout_line,
+            on_stderr_line,
+            false,
+            capture_rusage,
+        );
+        (stats, result.map(drop))
     }
 
     /// Queried when queuing each unit of work. If it returns true, then the
