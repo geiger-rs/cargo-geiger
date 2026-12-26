@@ -2,20 +2,18 @@
 source: cargo-geiger/tests/integration_tests.rs
 expression: stderr
 ---
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-
+warning: unused dependency `generational-arena`
+ --> Cargo.toml:9:1
+  |
+9 | generational-arena = "0.2.2"
+  | ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `generational-arena`
+warning: unused dependency `idna`
+ --> Cargo.toml:8:1
+  |
+8 | idna = "0.1.5"
+  | ^^^^
+  |
+help: consider removing the dependency on `idna`

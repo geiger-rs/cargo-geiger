@@ -1,9 +1,9 @@
 use crate::args::Verbosity::{Normal, Quiet, Verbose};
 use crate::format::print_config::OutputFormat;
 
-use cargo::core::shell::ColorChoice;
-use cargo::util::context::GlobalContext;
 use cargo::CliResult;
+use cargo::GlobalContext;
+use cargo_util_terminal::ColorChoice;
 use pico_args::Arguments;
 use std::path::PathBuf;
 
@@ -242,17 +242,12 @@ pub struct ReadmeArgs {
     pub update_readme: bool,
 }
 
-#[derive(Debug, Eq, PartialEq)]
+#[derive(Debug, Default, Eq, PartialEq)]
 pub enum Verbosity {
+    #[default]
     Verbose,
     Normal,
     Quiet,
-}
-
-impl Default for Verbosity {
-    fn default() -> Self {
-        Verbose
-    }
 }
 
 fn parse_features(raw_features: Option<String>) -> Vec<String> {
@@ -270,8 +265,8 @@ fn parse_features(raw_features: Option<String>) -> Vec<String> {
 pub mod args_tests {
     use super::*;
 
-    use cargo::core::shell::ColorChoice;
-    use cargo::core::Verbosity as CargoCoreVerbosity;
+    use cargo_util_terminal::ColorChoice;
+    use cargo_util_terminal::Verbosity as CargoCoreVerbosity;
     use rstest::*;
     use std::ffi::OsString;
 

@@ -53,8 +53,8 @@ impl<'ast> visit::Visit<'ast> for GeigerSynVisitor {
         if IncludeTests::No == self.include_tests && is_test_fn(item_fn) {
             return;
         }
-        let unsafe_fn =
-            item_fn.sig.unsafety.is_some() || has_unsafe_attributes(item_fn);
+        let unsafe_fn = matches!(item_fn.sig.safety, syn::Safety::Unsafe(_))
+            || has_unsafe_attributes(item_fn);
         if unsafe_fn {
             self.enter_unsafe_scope()
         }
@@ -108,15 +108,13 @@ impl<'ast> visit::Visit<'ast> for GeigerSynVisitor {
     }
 
     fn visit_impl_item_fn(&mut self, i: &ImplItemFn) {
-        if i.sig.unsafety.is_some() {
+        let is_unsafe = matches!(i.sig.safety, syn::Safety::Unsafe(_));
+        if is_unsafe {
             self.enter_unsafe_scope()
         }
-        self.metrics
-            .counters
-            .methods
-            .count(i.sig.unsafety.is_some());
+        self.metrics.counters.methods.count(is_unsafe);
         visit::visit_impl_item_fn(self, i);
-        if i.sig.unsafety.is_some() {
+        if is_unsafe {
             self.exit_unsafe_scope()
         }
     }

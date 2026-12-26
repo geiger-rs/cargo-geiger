@@ -2,12 +2,18 @@
 source: cargo-geiger/tests/integration_tests.rs
 expression: stderr
 ---
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-`{ARTIFACT_JSON_BLOB}`
-
+warning: unused dependency `itertools`
+ --> Cargo.toml:8:1
+  |
+8 | itertools = { git = "https://github.com/rust-itertools/itertools.git", rev = "98d3978" }
+  | ^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `itertools`
+warning: unused dependency `ref_slice`
+ --> Cargo.toml:7:1
+  |
+7 | ref_slice = { git = "https://github.com/steveklabnik/ref_slice.git" }
+  | ^^^^^^^^^
+  |
+help: consider removing the dependency on `ref_slice`

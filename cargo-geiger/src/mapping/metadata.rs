@@ -91,20 +91,16 @@ impl MatchesIgnoringSource for CargoMetadataDependency {
 impl ToCargoGeigerDependencyKind for CargoMetadataDependencyKind {
     fn to_cargo_geiger_dependency_kind(
         &self,
-    ) -> Option<CargoGeigerSerdeDependencyKind> {
+    ) -> CargoGeigerSerdeDependencyKind {
         match self {
             CargoMetadataDependencyKind::Build => {
-                Some(CargoGeigerSerdeDependencyKind::Build)
+                CargoGeigerSerdeDependencyKind::Build
             }
             CargoMetadataDependencyKind::Development => {
-                Some(CargoGeigerSerdeDependencyKind::Development)
+                CargoGeigerSerdeDependencyKind::Development
             }
             CargoMetadataDependencyKind::Normal => {
-                Some(CargoGeigerSerdeDependencyKind::Normal)
-            }
-            _ => {
-                eprintln!("Unrecognised Dependency Kind");
-                None
+                CargoGeigerSerdeDependencyKind::Normal
             }
         }
     }
@@ -157,14 +153,14 @@ mod metadata_tests {
     use crate::mapping::metadata::dependency::GetDependencyInformation;
     use crate::mapping::GetPackageRoot;
 
-    use cargo::core::dependency::DepKind;
-    use cargo::core::registry::PackageRegistry;
-    use cargo::core::resolver::features::CliFeatures;
-    use cargo::core::resolver::features::HasDevUnits;
-    use cargo::core::{
-        Package, PackageId, PackageIdSpec, PackageSet, Resolve, Workspace,
-    };
+    use cargo::resolver::features::{CliFeatures, HasDevUnits};
+    use cargo::resolver::Resolve;
     use cargo::sources::SourceConfigMap;
+    use cargo::workspace::dependency::DepKind;
+    use cargo::workspace::registry::PackageRegistry;
+    use cargo::workspace::{
+        Package, PackageId, PackageIdSpec, PackageSet, Workspace,
+    };
     use cargo::{ops, CargoResult, GlobalContext};
     use krates::semver::VersionReq;
     use rstest::*;
@@ -362,7 +358,6 @@ mod metadata_tests {
                     DepKind::Development
                 }
                 CargoMetadataDependencyKind::Normal => DepKind::Normal,
-                _ => panic!("Unknown dependency kind"),
             }
         }
     }

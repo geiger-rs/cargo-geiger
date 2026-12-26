@@ -17,15 +17,14 @@ Symbols:
 Functions  Expressions  Impls  Traits  Methods  Dependency
 
 0/0        0/0          0/0    0/0     0/0      🔒  test6_cargo_lock_out_of_date 0.1.0
-0/0        0/0          0/0    0/0     0/0      🔒  ├── generational-arena 0.2.2
-0/0        0/0          0/0    0/0     0/0      ❓  │   └── cfg-if 0.1.9
+0/0        0/0          0/0    0/0     0/0      🔒  ├── generational-arena 0.2.9
+0/0        0/0          0/0    0/0     0/0      ❓  │   └── cfg-if 1.0.5
 0/0        1/1          0/0    0/0     0/0      ☢️  └── idna 0.1.5
-0/0        0/0          0/0    0/0     0/0      ❓      ├── matches 0.1.8
-0/0        0/0          0/0    0/0     0/0      🔒      ├── unicode-bidi 0.3.4
-0/0        0/0          0/0    0/0     0/0      ❓      │   └── matches 0.1.8
-0/0        20/20        0/0    0/0     0/0      ☢️      └── unicode-normalization 0.1.8
-2/2        349/349      4/4    1/1     13/13    ☢️          └── smallvec 0.6.9
+0/0        0/0          0/0    0/0     0/0      ❓      ├── matches 0.1.10
+0/0        5/5          0/0    0/0     0/0      ☢️      ├── unicode-bidi 0.3.18
+1/1        24/24        0/0    0/0     0/0      ☢️      └── unicode-normalization 0.1.26
+0/0        0/0          0/0    0/0     0/0      🔒          └── tinyvec 1.13.3
 
-2/2        370/370      4/4    1/1     13/13
+1/1        30/30        0/0    0/0     0/0
 
 ```

@@ -2,12 +2,12 @@ mod custom_executor;
 
 use custom_executor::{CustomExecutor, CustomExecutorInnerContext};
 
-use cargo::core::compiler::Executor;
-use cargo::core::manifest::TargetKind;
-use cargo::core::Workspace;
+use cargo::compiler::Executor;
 use cargo::ops;
 use cargo::ops::{CleanOptions, CompileOptions};
 use cargo::util::{interning::InternedString, CargoResult};
+use cargo::workspace::manifest::TargetKind;
+use cargo::workspace::Workspace;
 use cargo::GlobalContext;
 use cargo_util::paths;
 use geiger::RsFileMetrics;
@@ -42,7 +42,7 @@ pub struct RsFileMetricsWrapper {
     /// The information returned by the `geiger` crate for a `.rs` file.
     pub metrics: RsFileMetrics,
 
-    /// All crate entry points must declare forbid(unsafe_code) to make it count
+    /// All crate entry points must declare `forbid(unsafe_code)` to make it count
     /// for the crate as a whole. The `geiger` crate is decoupled from `cargo`
     /// and cannot know if a file is a crate entry point or not, so we add this
     /// information here.
@@ -56,7 +56,7 @@ pub enum RsResolveError {
     /// cargo-geiger about how the cargo API works.
     ArcUnwrap(),
 
-    /// Would like cargo::Error here, but it's private, why?
+    /// Would like `cargo::Error` here, but it's private, why?
     /// This is still way better than a panic though.
     Cargo(String),
 
@@ -66,7 +66,7 @@ pub enum RsResolveError {
     /// Failed to get the inner context out of the mutex.
     InnerContextMutex(String),
 
-    /// Like io::Error but with the related path.
+    /// Like `io::Error` but with the related path.
     Io(io::Error, PathBuf),
 
     Walkdir(walkdir::Error),
@@ -117,9 +117,9 @@ pub fn into_rs_code_file(target_kind: &TargetKind, path: PathBuf) -> RsFile {
 /// <https://github.com/oli-obk/cargo_metadata/blob/540fc6cd8ea1624055c98faf92ef61f620b6aa8f/src/lib.rs#L400>
 /// can be used to improve this function.
 pub fn into_target_kind(
-    raw_target_kind: &Vec<krates::cm::TargetKind>,
+    raw_target_kind: &[krates::cm::TargetKind],
 ) -> TargetKind {
-    match &raw_target_kind[..] {
+    match raw_target_kind[..] {
         [krates::cm::TargetKind::Bench] => TargetKind::Bench,
         [krates::cm::TargetKind::Bin] => TargetKind::Bin,
         [krates::cm::TargetKind::CustomBuild] => TargetKind::CustomBuild,
@@ -170,6 +170,7 @@ pub fn resolve_rs_file_deps(
         requested_profile: InternedString::new("dev"),
         doc: false,
         dry_run: false,
+        explicit_target_dir_arg: false,
     };
 
     ops::clean(workspace, &clean_options)
